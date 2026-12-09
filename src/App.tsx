@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import { useSearchParams } from "react-router";
 import "./App.css";
 import "@fontsource/kanit";
 import type { Todo, TodoFilter } from "./types/types";
@@ -11,8 +12,14 @@ import AddTaskButton from "./components/AddTaskButton";
 function App() {
   const [showModal, setShowModal] = useState(false);
   const [todoList, setTodoList] = useState<Todo[]>([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [todoFilter, setTodoFilter] = useState<TodoFilter>("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get("search") ?? "";
+  const filterParam = searchParams.get("filter");
+  const todoFilter: TodoFilter =
+    filterParam === "completed" ||
+    filterParam === "incomplete"
+      ? filterParam
+      : "all";
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
   const [taskDueDate, setTaskDueDate] = useState("");
@@ -79,6 +86,18 @@ function App() {
         dueDate: taskDueDate,
       },
     ]);
+  };
+
+  const updateSearchParam = (
+    key: "search" | "filter",
+    value: string,
+  ) => {
+    setSearchParams((currentParams) => {
+      const nextParams = new URLSearchParams(currentParams);
+      if (value && value !== "all") nextParams.set(key, value);
+      else nextParams.delete(key);
+      return nextParams;
+    });
   };
 
   const normalizedSearchTerm = searchTerm.trim().toLowerCase();
@@ -158,8 +177,8 @@ function App() {
             searchTerm={searchTerm}
             todoFilter={todoFilter}
             canDeleteAll={todoList.length > 0}
-            onSearchChange={setSearchTerm}
-            onFilterChange={setTodoFilter}
+            onSearchChange={(value) => updateSearchParam("search", value)}
+            onFilterChange={(value) => updateSearchParam("filter", value)}
             onDeleteAll={handleDeleteAll}
           />
           <br />

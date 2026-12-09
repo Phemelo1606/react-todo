@@ -1,0 +1,307 @@
+@import url(https://fonts.google.com/specimen/Barlow);
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "kanit", sans-serif;
+}
+
+main {
+  padding: 100px 150px 0;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  width: 650px;
+  justify-content: left;
+  gap: 20px;
+}
+
+.search {
+  display: flex;
+  align-items: left;
+}
+input[type="search"] {
+  width: 350px;
+  border-color: hsl(243, 100%, 69%);
+  border-radius: 4px;
+  padding: 10px;
+}
+.filter-section {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+}
+
+#filter {
+  background-color: hsl(243, 100%, 69%);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.delete-all {
+  padding: 5px 10px;
+  color: #fff;
+  background-color: hsl(243, 100%, 69%);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-all:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+option {
+  background-color: white;
+  color: hsl(243, 100%, 69%);
+}
+
+.theme {
+  background-color: hsl(243, 100%, 69%);
+  border: none;
+  border-radius: 4px;
+  padding: 5px;
+  align-items: center;
+}
+
+.Moon {
+  color: #fff;
+}
+
+.list {
+  width: 100%;
+}
+
+.list-items {
+  display: flex;
+  justify-content: space-between;
+  gap: 100px;
+  padding-bottom: 20px;
+}
+
+.todo-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 100px;
+  align-self: left;
+  align-items: start;
+}
+
+.left {
+  display: flex;
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.middle.completed {
+  text-decoration: line-through;
+}
+
+.icons a {
+  padding: 0 10px;
+  color: hsl(243, 100%, 69%);
+}
+
+.check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid hsl(243, 100%, 69%);
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+}
+
+.check:checked {
+  background-color: hsl(243, 100%, 69%);
+  border-color: hsl(243, 100%, 69%);
+  content: "✓";
+  color: black;
+  font-size: 14px;
+}
+
+.icons button{
+  border: none;
+  border-radius: white;
+  background-color: white;
+  margin: 0 10px;
+  color: hsl(243,100%,69%);
+}
+
+.addNote {
+  border: 2px solid hsl(243, 100%, 69%);
+  border-radius: 50%;
+  padding: 5px 5px;
+  align-items: flex-end;
+  position: absolute;
+  bottom: -100%;
+  right: 16px;
+  background-color: hsl(243, 100%, 69%);
+  cursor: pointer;
+}
+
+.Add {
+  color: #fff;
+}
+
+.modal {
+  position: absolute;
+  right: 50%;
+  z-index: 1;
+  align-self: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  border-radius: 10px;
+  justify-content: center;
+  margin: 15% auto;
+  width: 30%;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.note-modal {
+  --purple: hsl(243, 100%, 69%);
+  --purple-placeholder: #c3c0f5;
+  --surface: #f7f4f4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  min-height: 300px;
+  padding: 28px 32px 32px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.note-modal-title {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.note-modal-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16px;
+  color: #252525;
+  background: transparent;
+  border: 1px solid var(--purple);
+  border-radius: 5px;
+  outline: none;
+}
+
+.note-modal-input::placeholder {
+  color: var(--purple-placeholder);
+}
+
+.note-modal-input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25);
+}
+
+
+.note-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.note-modal-btn {
+  padding: 10px 20px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--purple);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.note-modal-btn-cancel {
+  color: var(--purple);
+  background: transparent;
+}
+
+.note-modal-btn-apply {
+  color: #fff;
+  background: var(--purple);
+}
+
+.note-modal-btn:hover {
+  opacity: 0.85;
+}
+
+.note-modal-btn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+h2 {
+  color: #252525;
+}
